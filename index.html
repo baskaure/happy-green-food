@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Green Food — Cantine végétale, crue & bio à Saint-Raphaël</title>
+<meta name="description" content="Happy Green Food, cantine végétale à Saint-Raphaël : cuisine crue, bio & 100% végétale, faite maison par Corinne. Sans gluten, produits frais, locaux et de saison. 37 av. de Valescure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Karla:ital,wght@0,300..700;1,300..700&family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   HAPPY GREEN FOOD — identité : nature, bois clair, vert, feuilles
+   signature : rayon "feuille", liane de scroll, annotations manuscrites
+   ═══════════════════════════════════════════════════════════════ */
+:root{
+  --cream:#FAF6EC;
+  --cream-2:#F5EFDF;
+  --paper:#F1E9D5;
+  --forest:#1E3B2A;
+  --forest-deep:#132619;
+  --board:#20402D;
+  --leaf:#679552;
+  --leaf-soft:#A8C48C;
+  --leaf-pale:#DDE7CB;
+  --wood:#C39A66;
+  --wood-deep:#8B6539;
+  --wood-light:#EBDDC1;
+  --tomato:#C96F4A;
+  --ink:#22301F;
+  --ink-soft:#5E6854;
+  --white:#FFFDF7;
+  /* — le rayon "feuille", signature graphique du site — */
+  --r-leaf:46px 14px 46px 14px;
+  --r-leaf-sm:26px 9px 26px 9px;
+  --r-leaf-xs:16px 6px 16px 6px;
+  --font-display:"Fraunces",Georgia,serif;
+  --font-body:"Karla",sans-serif;
+  --font-script:"Caveat",cursive;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);
+  background:var(--cream);
+  color:var(--ink);
+  font-size:17px;line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--leaf-soft);color:var(--forest-deep)}
+
+/* grain global */
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:9990;opacity:.055;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+h1,h2,h3{font-family:var(--font-display);font-weight:430;line-height:1.1;letter-spacing:-.015em}
+a{color:inherit}
+.script{font-family:var(--font-script);font-weight:600;color:var(--leaf)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(38px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal[data-d="1"]{transition-delay:.1s}
+.reveal[data-d="2"]{transition-delay:.22s}
+.reveal[data-d="3"]{transition-delay:.34s}
+.reveal[data-d="4"]{transition-delay:.46s}
+
+/* ═══════════ PRELOADER — la feuille se dessine ═══════════ */
+#loader{
+  position:fixed;inset:0;z-index:10000;background:var(--cream);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  transition:opacity .6s var(--ease),visibility .6s;
+}
+#loader.done{opacity:0;visibility:hidden}
+#loader svg{width:74px;height:74px}
+#loader .draw{stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1.4s var(--ease) forwards}
+#loader .draw.d2{animation-delay:.25s}
+@keyframes draw{to{stroke-dashoffset:0}}
+#loader p{font-family:var(--font-script);font-size:1.5rem;color:var(--leaf);opacity:0;animation:loaderTxt .8s .5s forwards}
+@keyframes loaderTxt{to{opacity:1}}
+
+/* ═══════════ LIANE DE SCROLL (desktop) ═══════════ */
+#vine{
+  position:fixed;top:0;left:14px;height:100vh;width:44px;z-index:60;
+  pointer-events:none;
+}
+#vine path.stem{stroke:var(--leaf);stroke-width:2.2;fill:none;stroke-linecap:round}
+#vine .vleaf{fill:var(--leaf-soft);opacity:0;transform:scale(.3);transform-origin:center;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+#vine .vleaf.on{opacity:.9;transform:scale(1)}
+@media(max-width:1180px){#vine{display:none}}
+
+/* ═══════════ NAV ═══════════ */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 0;transition:padding .4s,box-shadow .4s}
+/* le flou est porté par un pseudo-élément : backdrop-filter sur nav
+   ferait du menu mobile fixed un prisonnier de la barre */
+nav::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:rgba(250,246,236,.9);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  opacity:0;transition:opacity .4s;
+}
+nav.scrolled{box-shadow:0 1px 0 rgba(34,48,31,.09);padding:11px 0}
+nav.scrolled::before{opacity:1}
+body.no-scroll{overflow:hidden}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;position:relative;z-index:108}
+.logo svg{width:36px;height:36px;transition:transform .5s var(--ease)}
+.logo:hover svg{transform:rotate(-14deg)}
+.logo-txt{font-family:var(--font-display);font-size:1.28rem;font-weight:550;color:var(--forest);line-height:1}
+.logo-txt em{font-style:italic;color:var(--leaf)}
+.logo-txt small{display:block;font-family:var(--font-script);font-size:.95rem;color:var(--wood-deep);font-weight:600;margin-top:1px}
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none}
+.m-only,.m-foot{display:none}
+.nav-links a{
+  text-decoration:none;font-weight:700;font-size:.92rem;color:var(--ink);
+  padding:9px 15px;border-radius:var(--r-leaf-xs);
+  transition:background .25s,color .25s,border-radius .25s;
+}
+.nav-links a:hover{background:var(--leaf-pale);color:var(--forest);border-radius:6px 16px 6px 16px}
+
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  background:var(--forest);color:var(--cream);text-decoration:none;
+  font-weight:700;font-size:.95rem;padding:14px 28px;
+  border-radius:var(--r-leaf-sm);
+  border:none;cursor:pointer;font-family:var(--font-body);
+  transition:transform .3s var(--ease),background .25s,box-shadow .3s,border-radius .3s var(--ease);
+  box-shadow:0 5px 16px rgba(30,59,42,.24);
+  position:relative;overflow:hidden;
+}
+.btn::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,253,247,.16) 50%,transparent 60%);
+  transform:translateX(-110%);transition:transform .6s var(--ease);
+}
+.btn:hover::before{transform:translateX(110%)}
+.btn:hover{background:var(--forest-deep);transform:translateY(-2px);border-radius:9px 26px 9px 26px;box-shadow:0 10px 26px rgba(30,59,42,.32)}
+.btn.ghost{background:transparent;color:var(--forest);box-shadow:inset 0 0 0 1.6px var(--forest)}
+.btn.ghost:hover{background:var(--forest);color:var(--cream)}
+.btn.light{background:var(--cream);color:var(--forest)}
+.btn.light:hover{background:var(--white)}
+.nav-cta{padding:11px 22px;font-size:.9rem}
+
+.burger{
+  display:none;flex-direction:column;align-items:center;justify-content:center;
+  width:47px;height:47px;flex-shrink:0;cursor:pointer;z-index:110;
+  background:var(--white);border:1.5px solid rgba(34,48,31,.22);
+  border-radius:var(--r-leaf-xs);
+  box-shadow:0 4px 12px rgba(34,48,31,.1);
+  transition:border-radius .3s var(--ease),background .3s,transform .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.burger:active{transform:scale(.94)}
+.burger.open{border-radius:8px 16px 8px 16px;background:var(--cream)}
+.burger span{display:block;width:20px;height:2px;background:var(--forest);margin:2.5px 0;border-radius:2px;transition:.35s var(--ease)}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0;transform:scaleX(.4)}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ═══════════ HERO ═══════════ */
+header{
+  position:relative;min-height:100svh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:140px 0 110px;overflow:hidden;
+  background:
+    radial-gradient(1200px 640px at 88% -12%,var(--leaf-pale) 0%,transparent 58%),
+    radial-gradient(900px 700px at -12% 112%,var(--wood-light) 0%,transparent 52%),
+    var(--cream);
+}
+/* mot géant en filigrane */
+.watermark{
+  position:absolute;font-family:var(--font-display);font-style:italic;font-weight:300;
+  font-size:clamp(6rem,17vw,15rem);line-height:1;letter-spacing:.02em;
+  color:transparent;-webkit-text-stroke:1.5px rgba(103,149,82,.16);
+  pointer-events:none;user-select:none;white-space:nowrap;z-index:0;
+}
+.hero-wm{bottom:2%;left:-2%}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(32px,5vw,72px);align-items:center;position:relative;z-index:2}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--white);border:1px solid var(--leaf-pale);
+  padding:8px 19px 8px 13px;border-radius:var(--r-leaf-xs);
+  font-size:.84rem;font-weight:800;color:var(--forest);letter-spacing:.02em;
+  box-shadow:0 4px 14px rgba(34,48,31,.08);margin-bottom:28px;
+}
+.hero-eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--leaf);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(103,149,82,.5)}50%{box-shadow:0 0 0 8px rgba(103,149,82,0)}}
+h1{font-size:clamp(2.8rem,6.4vw,5rem);color:var(--forest)}
+h1 .it{font-style:italic;color:var(--leaf);font-weight:380}
+/* soulignement squiggle dessiné */
+.squiggle{position:relative;display:inline-block;white-space:nowrap}
+.squiggle svg{position:absolute;left:-2%;bottom:-.18em;width:104%;height:.42em;overflow:visible}
+.squiggle path{stroke:var(--wood);stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:320;stroke-dashoffset:320}
+.in .squiggle path,.squiggle.go path{animation:sq 1.1s .7s var(--ease) forwards}
+@keyframes sq{to{stroke-dashoffset:0}}
+/* annotation manuscrite + flèche */
+.hero-note{position:relative;display:inline-flex;align-items:flex-start;gap:6px;margin:20px 0 24px;transform:rotate(-1.6deg)}
+.hero-note .script{font-size:clamp(1.55rem,2.7vw,2.1rem);line-height:1.15}
+.hero-note svg{width:52px;height:44px;flex-shrink:0;margin-top:8px}
+.hero-note svg path{stroke:var(--leaf);stroke-width:2.4;fill:none;stroke-linecap:round}
+.hero-p{font-size:1.1rem;color:var(--ink-soft);max-width:520px;margin-bottom:36px}
+.hero-p strong{color:var(--forest)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.hero-rating{display:flex;align-items:center;gap:14px;margin-top:40px}
+.stars{display:flex;gap:2px;color:var(--wood)}
+.stars svg{width:19px;height:19px}
+.hero-rating strong{font-family:var(--font-display);font-size:1.32rem;color:var(--forest)}
+.hero-rating small{color:var(--ink-soft);font-size:.85rem;line-height:1.35}
+
+/* ---- visuel assiette + badge rotatif ---- */
+.hero-visual{position:relative;display:flex;justify-content:center}
+.plate{
+  position:relative;width:min(410px,86%);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 37% 30%,var(--white) 0%,#F0E7D2 80%);
+  box-shadow:
+    0 36px 70px -20px rgba(34,48,31,.3),
+    inset 0 0 0 13px rgba(255,253,247,.85),
+    inset 0 0 70px rgba(195,154,102,.2);
+  display:flex;align-items:center;justify-content:center;
+  animation:plateFloat 8s ease-in-out infinite;
+}
+@keyframes plateFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-15px) rotate(1.4deg)}}
+.plate-inner{
+  width:67%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 40% 33%,var(--leaf-pale),var(--leaf-soft));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:inset 0 4px 18px rgba(30,59,42,.18);
+}
+.plate-inner svg{width:80%;height:80%}
+/* badge circulaire rotatif */
+.stamp{
+  position:absolute;bottom:-6%;left:-8%;width:150px;height:150px;z-index:3;
+  animation:spin 22s linear infinite;filter:drop-shadow(0 10px 24px rgba(34,48,31,.25));
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stamp text{font-family:var(--font-body);font-weight:800;font-size:11.5px;letter-spacing:2.6px;fill:var(--cream)}
+.hero-chip{
+  position:absolute;background:var(--white);border-radius:var(--r-leaf-xs);
+  padding:10px 18px;box-shadow:0 14px 32px -10px rgba(34,48,31,.28);
+  font-weight:800;font-size:.87rem;color:var(--forest);
+  display:flex;align-items:center;gap:8px;white-space:nowrap;
+  animation:chipFloat 6s ease-in-out infinite;
+}
+.hero-chip .em{font-size:1.15rem}
+.chip-1{top:4%;left:-3%;animation-delay:.4s;transform:rotate(-3deg)}
+.chip-2{top:38%;right:-9%;animation-delay:1.3s;transform:rotate(2deg)}
+@keyframes chipFloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
+
+/* monstera décoratives */
+.monstera{position:absolute;pointer-events:none;z-index:1}
+.monstera svg{width:100%;height:100%}
+.mo-1{width:clamp(190px,24vw,340px);top:-70px;right:-80px;transform:rotate(150deg);opacity:.5}
+.mo-2{width:clamp(120px,15vw,210px);bottom:-40px;left:-60px;transform:rotate(-20deg);opacity:.35}
+
+.scroll-hint{
+  position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:5;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  color:var(--ink-soft);font-size:.76rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+}
+.scroll-hint::after{content:"";width:1.5px;height:38px;background:linear-gradient(var(--leaf),transparent);animation:hint 1.8s infinite}
+@keyframes hint{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ═══════════ VAGUES organiques entre sections ═══════════ */
+.wave{display:block;width:100%;height:clamp(40px,6vw,90px);margin-bottom:-1px}
+
+/* ═══════════ DOUBLE MARQUEE ═══════════ */
+.marquees{position:relative;z-index:5;margin:-30px 0}
+.marquee{padding:15px 0;overflow:hidden;box-shadow:0 12px 34px -14px rgba(19,38,25,.45)}
+.marquee.m1{background:var(--forest);color:var(--cream);transform:rotate(-1.3deg) scale(1.04)}
+.marquee.m2{background:var(--wood-light);color:var(--wood-deep);transform:rotate(1deg) scale(1.04);margin-top:-8px;position:relative;z-index:-1;box-shadow:none}
+.marquee-track{display:flex;width:max-content;animation:scrollX 30s linear infinite}
+.marquee.m2 .marquee-track{animation-direction:reverse;animation-duration:38s}
+.marquee span{
+  font-family:var(--font-display);font-style:italic;font-size:1.05rem;
+  padding:0 16px;white-space:nowrap;display:flex;align-items:center;gap:32px;
+}
+.marquee span::after{content:"❋";font-style:normal;font-size:.85rem;opacity:.65}
+.marquee.m2 span{font-family:var(--font-script);font-style:normal;font-size:1.25rem}
+@keyframes scrollX{to{transform:translateX(-50%)}}
+
+/* ═══════════ SECTIONS ═══════════ */
+section{padding:clamp(84px,10vw,136px) 0;position:relative}
+.sec-tag{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:.8rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--leaf);margin-bottom:16px;
+}
+.sec-tag .leaf-ico{width:17px;height:17px;flex-shrink:0}
+h2{font-size:clamp(2.1rem,4.4vw,3.4rem);color:var(--forest);margin-bottom:18px;max-width:680px}
+h2 .it{font-style:italic;color:var(--leaf);font-weight:380}
+.sec-lead{color:var(--ink-soft);font-size:1.08rem;max-width:560px}
+
+/* ═══════════ PHILOSOPHIE ═══════════ */
+.philo{background:var(--cream);overflow:hidden}
+.philo .watermark{top:6%;right:-4%;-webkit-text-stroke-color:rgba(195,154,102,.18)}
+.philo-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(44px,6vw,92px);align-items:center;position:relative;z-index:2}
+.philo-txt .dropcap::first-letter{
+  font-family:var(--font-display);font-weight:500;font-style:italic;
+  font-size:3.4em;float:left;line-height:.82;margin:6px 12px 0 0;color:var(--leaf);
+}
+.philo-txt p{color:var(--ink-soft);margin-bottom:18px}
+.philo-txt p strong{color:var(--forest)}
+.philo-sign{margin-top:24px;position:relative;display:inline-block}
+.philo-sign .script{font-size:1.8rem;transform:rotate(-2deg);display:inline-block}
+.philo-sign svg{position:absolute;right:-58px;top:-16px;width:48px;height:48px;transform:scaleX(-1) rotate(-30deg)}
+.philo-sign svg path{stroke:var(--wood);stroke-width:2.4;fill:none;stroke-linecap:round}
+
+/* carte bois + scotch */
+.wood-card{
+  position:relative;border-radius:var(--r-leaf);padding:clamp(30px,4vw,48px);
+  background:
+    repeating-linear-gradient(90deg,rgba(139,101,57,.05) 0 3px,transparent 3px 9px),
+    repeating-linear-gradient(0deg,transparent 0 56px,rgba(139,101,57,.13) 56px 58px),
+    linear-gradient(135deg,#ECDFC6,#DCC7A1);
+  box-shadow:0 30px 60px -22px rgba(105,78,44,.45),inset 0 2px 0 rgba(255,255,255,.55);
+}
+.wood-card::before{
+  content:"";position:absolute;width:96px;height:96px;border-radius:50%;
+  border:3px solid rgba(139,101,57,.13);top:-28px;right:44px;
+  box-shadow:0 0 0 15px rgba(139,101,57,.05);
+}
+.tape{
+  position:absolute;width:110px;height:32px;background:rgba(250,246,236,.65);
+  box-shadow:0 2px 6px rgba(34,48,31,.12);backdrop-filter:blur(1px);
+  top:-14px;left:50%;transform:translateX(-50%) rotate(-3deg);
+  border-left:1px dashed rgba(34,48,31,.12);border-right:1px dashed rgba(34,48,31,.12);
+}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:14px;position:relative}
+.value{
+  background:rgba(255,253,247,.85);border-radius:var(--r-leaf-sm);padding:22px 20px;
+  transition:transform .35s var(--ease),box-shadow .35s,border-radius .35s var(--ease);
+}
+.value:hover{transform:translateY(-5px) rotate(-.6deg);border-radius:10px 30px 10px 30px;box-shadow:0 16px 32px -12px rgba(105,78,44,.4)}
+.value .ico{width:40px;height:40px;margin-bottom:10px}
+.value h3{font-size:1.04rem;color:var(--forest);margin-bottom:4px}
+.value p{font-size:.86rem;color:var(--ink-soft);line-height:1.5}
+
+/* ═══════════ ARDOISE / CARTE ═══════════ */
+.menu-sec{background:var(--paper);overflow:visible;padding-top:clamp(70px,8vw,110px)}
+.menu-sec .watermark{top:2%;left:-3%;-webkit-text-stroke-color:rgba(103,149,82,.14)}
+.menu-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:44px;position:relative;z-index:2}
+.menu-note{font-family:var(--font-script);font-size:1.4rem;color:var(--wood-deep);transform:rotate(-2deg)}
+
+/* l'ardoise verte, comme leurs menus Instagram */
+.board{
+  position:relative;z-index:2;
+  background:
+    radial-gradient(900px 500px at 80% 0%,rgba(168,196,140,.12),transparent 55%),
+    radial-gradient(700px 500px at 0% 100%,rgba(19,38,25,.55),transparent 60%),
+    var(--board);
+  border-radius:var(--r-leaf);
+  padding:clamp(30px,4.5vw,60px);
+  box-shadow:0 40px 90px -30px rgba(19,38,25,.55),inset 0 0 0 1px rgba(250,246,236,.09);
+  color:var(--cream);
+}
+/* cadre intérieur façon menu encadré */
+.board::before{
+  content:"";position:absolute;inset:14px;border-radius:36px 10px 36px 10px;
+  border:1.5px dashed rgba(250,246,236,.16);pointer-events:none;
+}
+/* palmes dans les coins */
+.palm{position:absolute;pointer-events:none;opacity:.6}
+.palm svg{width:100%;height:100%}
+.palm-tl{width:clamp(90px,11vw,160px);top:-34px;left:-30px;transform:rotate(-8deg)}
+.palm-br{width:clamp(110px,13vw,190px);bottom:-40px;right:-36px;transform:rotate(172deg)}
+.board-head{text-align:center;margin-bottom:34px;position:relative}
+.board-head .script{font-size:clamp(1.9rem,3.4vw,2.6rem);color:var(--leaf-soft);display:block;transform:rotate(-1.2deg)}
+.board-head p{font-size:.85rem;letter-spacing:.22em;text-transform:uppercase;font-weight:800;color:rgba(250,246,236,.5);margin-top:8px}
+.board-head::after{
+  content:"";display:block;width:120px;height:10px;margin:18px auto 0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10'%3E%3Cpath d='M2 6 Q16 1 30 6 T58 6 T86 6 T114 6' stroke='%23A8C48C' stroke-width='2' fill='none' stroke-linecap='round' opacity='.55'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:38px;position:relative;z-index:2}
+.tab{
+  background:transparent;border:1.5px solid rgba(250,246,236,.26);color:var(--cream);
+  font-family:var(--font-body);font-weight:800;font-size:.9rem;
+  padding:11px 24px;border-radius:var(--r-leaf-xs);cursor:pointer;
+  transition:.3s var(--ease);
+}
+.tab:hover{border-color:var(--leaf-soft);transform:translateY(-2px)}
+.tab.active{background:var(--cream);color:var(--forest);border-color:var(--cream);border-radius:8px 20px 8px 20px}
+
+.menu-panel{display:none;animation:fadeUp .55s var(--ease);grid-template-columns:1fr 1fr;gap:10px 46px;position:relative;z-index:2}
+.menu-panel.active{display:grid}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.dish{
+  display:flex;align-items:baseline;gap:12px;padding:19px 8px;
+  border-bottom:1px dashed rgba(250,246,236,.16);
+  transition:padding .3s var(--ease),background .3s;border-radius:12px;
+}
+.dish:hover{background:rgba(250,246,236,.05);padding-left:16px}
+.dish .leaf-bullet{width:13px;height:13px;flex-shrink:0;transform:translateY(1px);opacity:.75}
+.dish-info{flex:1}
+.dish h3{font-size:1.13rem;color:var(--cream);font-weight:480;letter-spacing:.01em}
+.dish p{font-size:.86rem;color:rgba(250,246,236,.58);margin-top:3px}
+.dish .dots{flex:1;min-width:22px;border-bottom:2px dotted rgba(250,246,236,.22);transform:translateY(-5px)}
+.dish .price{font-family:var(--font-display);font-style:italic;font-size:1.18rem;color:var(--leaf-soft);white-space:nowrap}
+.dish .badge{
+  display:inline-block;font-size:.64rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+  background:rgba(168,196,140,.16);color:var(--leaf-soft);
+  padding:3px 10px;border-radius:99px;margin-left:8px;vertical-align:2px;
+}
+.menu-footnote{margin-top:32px;font-size:.85rem;color:rgba(250,246,236,.45);font-style:italic;text-align:center;position:relative;z-index:2}
+/* étagère bois sous l'ardoise */
+.shelf{
+  width:88%;height:16px;margin:-4px auto 0;position:relative;z-index:1;
+  background:linear-gradient(180deg,#D9C29A,#B08D5C);
+  border-radius:0 0 12px 12px;
+  box-shadow:0 14px 26px -8px rgba(105,78,44,.5);
+}
+
+/* ═══════════ SAISON — affiche du potager ═══════════ */
+.saison{background:var(--cream);overflow:hidden}
+.saison .watermark{bottom:4%;right:-5%;-webkit-text-stroke-color:rgba(195,154,102,.16)}
+.saison-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(44px,6vw,84px);align-items:center;position:relative;z-index:2}
+.veg-poster{
+  position:relative;
+  background:var(--white);border-radius:var(--r-leaf);
+  padding:clamp(28px,3.5vw,46px);
+  box-shadow:0 30px 66px -26px rgba(34,48,31,.28);
+  border:1px solid rgba(34,48,31,.06);
+  transform:rotate(1.4deg);
+  transition:transform .5s var(--ease);
+}
+.veg-poster:hover{transform:rotate(0)}
+.veg-poster .tape{top:-15px;transform:translateX(-50%) rotate(2deg)}
+.veg-poster-head{text-align:center;margin-bottom:24px}
+.veg-poster-head h3{font-size:2rem;color:var(--forest);font-style:italic}
+.veg-poster-head .script{font-size:1.35rem;display:block;margin-top:2px;color:var(--wood-deep)}
+.veg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.veg{
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  padding:13px 6px 11px;border-radius:var(--r-leaf-xs);
+  font-size:.8rem;font-weight:800;text-align:center;line-height:1.15;
+  transition:transform .3s var(--ease);cursor:default;
+}
+.veg:hover{transform:translateY(-4px) rotate(-2deg)}
+.veg .em{font-size:1.5rem}
+.veg.g{background:var(--leaf-pale);color:var(--forest)}
+.veg.w{background:var(--wood-light);color:var(--wood-deep)}
+.veg.t{background:#F4DFD4;color:#A05737}
+.saison-insta{
+  display:inline-flex;align-items:center;gap:10px;margin-top:22px;
+  font-weight:800;color:var(--forest);text-decoration:none;
+  border-bottom:2px solid var(--leaf-soft);padding-bottom:3px;
+  transition:gap .3s var(--ease);
+}
+.saison-insta:hover{gap:16px}
+
+/* ═══════════ AUSSI CHEZ HAPPY — tickets ═══════════ */
+.plus{background:var(--paper)}
+.tickets{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.ticket{
+  position:relative;background:var(--white);
+  border-radius:var(--r-leaf-sm);padding:30px 28px 26px;
+  box-shadow:0 20px 44px -20px rgba(34,48,31,.22);
+  border:1px solid rgba(34,48,31,.06);
+  transition:transform .35s var(--ease),box-shadow .35s;
+  overflow:hidden;
+}
+.ticket:hover{transform:translateY(-7px) rotate(-.5deg);box-shadow:0 30px 56px -22px rgba(34,48,31,.3)}
+/* bord perforé */
+.ticket::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:8px;
+  background:radial-gradient(circle at 8px -3px,transparent 7px,var(--leaf-pale) 7.5px) left top/24px 8px repeat-x;
+  opacity:.9;
+}
+.ticket .t-ico{width:52px;height:52px;border-radius:14px 5px 14px 5px;background:var(--leaf-pale);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.ticket .t-ico svg{width:28px;height:28px}
+.ticket h3{font-size:1.25rem;color:var(--forest);margin-bottom:8px}
+.ticket h3 .script{font-size:1.15rem;margin-left:4px}
+.ticket p{font-size:.92rem;color:var(--ink-soft)}
+.ticket .t-note{margin-top:14px;font-family:var(--font-script);font-size:1.2rem;color:var(--wood-deep)}
+
+/* ═══════════ AVIS ═══════════ */
+.avis{background:var(--cream);overflow:hidden}
+.avis .watermark{top:4%;left:-4%;-webkit-text-stroke-color:rgba(103,149,82,.13)}
+.avis-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:54px;position:relative;z-index:2}
+.score-pills{display:flex;gap:12px;flex-wrap:wrap}
+.score-pill{
+  background:var(--white);border:1px solid rgba(34,48,31,.08);
+  border-radius:var(--r-leaf-xs);padding:12px 20px;text-align:center;
+  box-shadow:0 8px 20px -10px rgba(34,48,31,.14);
+}
+.score-pill strong{font-family:var(--font-display);font-style:italic;font-size:1.4rem;color:var(--forest);display:block}
+.score-pill small{font-size:.72rem;font-weight:800;color:var(--ink-soft);letter-spacing:.06em;text-transform:uppercase}
+.avis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;position:relative;z-index:2}
+.avis-card{
+  position:relative;background:var(--white);border-radius:var(--r-leaf-sm);
+  padding:36px 28px 28px;
+  border:1px solid rgba(34,48,31,.07);
+  box-shadow:0 18px 44px -22px rgba(34,48,31,.2);
+  display:flex;flex-direction:column;gap:16px;
+  transition:transform .4s var(--ease),box-shadow .4s;
+}
+.avis-card:nth-child(1){transform:rotate(-1.1deg)}
+.avis-card:nth-child(2){transform:rotate(.8deg) translateY(14px)}
+.avis-card:nth-child(3){transform:rotate(-.4deg)}
+.avis-card:hover{transform:rotate(0) translateY(-6px);box-shadow:0 30px 56px -24px rgba(34,48,31,.3)}
+.avis-card .tape{width:88px;height:26px;top:-12px}
+.avis-card blockquote{font-family:var(--font-display);font-size:1.04rem;font-style:italic;color:var(--ink);line-height:1.58;padding-right:34px}
+.avis-card blockquote::before{content:"« "}
+.avis-card blockquote::after{content:" »"}
+.avis-meta{display:flex;align-items:center;gap:12px;margin-top:auto}
+.avatar{
+  width:44px;height:44px;border-radius:14px 5px 14px 5px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-script);font-weight:700;color:var(--white);font-size:1.3rem;
+}
+.avis-meta b{display:block;font-size:.92rem;color:var(--forest)}
+.avis-meta small{color:var(--ink-soft);font-size:.8rem}
+.avis-stamp{
+  position:absolute;top:18px;right:18px;width:58px;height:58px;
+  border:2px solid var(--tomato);border-radius:50%;color:var(--tomato);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-style:italic;font-weight:600;font-size:.95rem;
+  transform:rotate(12deg);opacity:.75;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cfilter id='r'%3E%3CfeTurbulence baseFrequency='.6' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 .1'/%3E%3CfeComposite in='SourceGraphic' operator='in'/%3E%3C/filter%3E%3Crect width='60' height='60' filter='url(%23r)'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cfilter id='r'%3E%3CfeTurbulence baseFrequency='.6' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 .1'/%3E%3CfeComposite in='SourceGraphic' operator='in'/%3E%3C/filter%3E%3Crect width='60' height='60' filter='url(%23r)'/%3E%3C/svg%3E");
+}
+
+/* ═══════════ INFOS ═══════════ */
+.infos{background:var(--paper)}
+.infos-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(36px,5vw,70px);margin-top:48px}
+.hours-card{
+  background:var(--white);border-radius:var(--r-leaf);padding:clamp(28px,3.5vw,44px);
+  box-shadow:0 26px 56px -24px rgba(34,48,31,.24);border:1px solid rgba(34,48,31,.06);
+  position:relative;
+}
+.hours-card h3{font-size:1.5rem;color:var(--forest);margin-bottom:4px}
+.hours-card h3 .script{font-size:1.25rem;margin-left:6px}
+.hours-sub{font-size:.92rem;color:var(--ink-soft);margin-bottom:24px}
+.hours-list{list-style:none}
+.hours-list li{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-radius:var(--r-leaf-xs);font-size:.98rem}
+.hours-list li:nth-child(odd){background:rgba(34,48,31,.035)}
+.hours-list li.today{background:var(--leaf-pale);font-weight:800;color:var(--forest);box-shadow:inset 0 0 0 1.5px var(--leaf-soft)}
+.hours-list li.today .day::after{content:"aujourd'hui";font-family:var(--font-script);font-weight:600;font-size:1.05rem;color:var(--leaf);margin-left:10px}
+.hours-list .closed{color:var(--ink-soft);font-style:italic;font-weight:500}
+.hours-note{margin-top:20px;font-size:.87rem;color:var(--ink-soft);display:flex;gap:9px;align-items:flex-start}
+.hours-note svg{width:20px;height:20px;flex-shrink:0;margin-top:2px}
+
+.infos-right{display:flex;flex-direction:column;gap:22px}
+.info-card{
+  background:var(--white);border-radius:var(--r-leaf-sm);padding:28px 30px;
+  border:1px solid rgba(34,48,31,.06);
+  box-shadow:0 16px 36px -18px rgba(34,48,31,.18);
+  display:flex;gap:18px;align-items:flex-start;
+  transition:transform .3s var(--ease),border-radius .3s var(--ease);
+}
+.info-card:hover{transform:translateY(-4px);border-radius:10px 32px 10px 32px}
+.info-ico{
+  width:50px;height:50px;border-radius:16px 6px 16px 6px;flex-shrink:0;
+  background:var(--leaf-pale);display:flex;align-items:center;justify-content:center;
+}
+.info-ico svg{width:26px;height:26px}
+.info-card h3{font-size:1.1rem;color:var(--forest);margin-bottom:4px}
+.info-card p{font-size:.92rem;color:var(--ink-soft)}
+.info-card a{color:var(--leaf);font-weight:800;text-decoration:none}
+.info-card a:hover{text-decoration:underline}
+.tags-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tag{
+  font-size:.77rem;font-weight:800;padding:5px 14px;border-radius:var(--r-leaf-xs);
+  background:var(--paper);color:var(--ink-soft);border:1px solid rgba(34,48,31,.08);
+}
+
+/* ═══════════ CTA ═══════════ */
+.cta-band{
+  position:relative;overflow:hidden;text-align:center;color:var(--cream);
+  padding:clamp(90px,11vw,140px) 0;
+  background:
+    radial-gradient(800px 380px at 18% 0%,rgba(168,196,140,.22),transparent 58%),
+    radial-gradient(700px 400px at 92% 100%,rgba(195,154,102,.14),transparent 55%),
+    var(--forest-deep);
+}
+.cta-band h2{color:var(--cream);margin:0 auto 10px}
+.cta-band .script{font-size:clamp(1.7rem,3.2vw,2.4rem);color:var(--leaf-soft);display:block;margin-bottom:30px;transform:rotate(-1.5deg)}
+.cta-band .monstera{opacity:.16}
+.cta-mo-a{width:260px;top:-70px;left:-60px;transform:rotate(40deg)}
+.cta-mo-b{width:300px;bottom:-90px;right:-70px;transform:rotate(-130deg)}
+.cta-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;z-index:2}
+
+/* ═══════════ FOOTER ═══════════ */
+footer{background:var(--forest-deep);color:rgba(250,246,236,.6);padding:20px 0 40px;font-size:.9rem;overflow:hidden}
+.foot-wordmark{
+  font-family:var(--font-display);font-style:italic;font-weight:300;
+  font-size:clamp(3rem,9.5vw,8rem);line-height:1;text-align:center;
+  color:transparent;-webkit-text-stroke:1.3px rgba(250,246,236,.14);
+  white-space:nowrap;user-select:none;margin-bottom:34px;
+}
+.foot-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;align-items:center;border-top:1px solid rgba(250,246,236,.12);padding-top:32px}
+.foot-logo{display:flex;align-items:center;gap:10px}
+.foot-logo svg{width:30px;height:30px}
+.foot-logo span{font-family:var(--font-display);font-size:1.1rem;color:var(--cream)}
+footer a{color:var(--leaf-soft);text-decoration:none;font-weight:800}
+footer a:hover{text-decoration:underline}
+
+/* ═══════════ RESPONSIVE ═══════════ */
+/* — nav : passage en burger avant que les liens ne débordent — */
+@media(max-width:1140px){
+  .nav-links{
+    position:fixed;inset:0;height:100dvh;z-index:105;
+    flex-direction:column;justify-content:center;gap:4px;
+    padding:90px 24px 30px;
+    background:
+      radial-gradient(700px 500px at 88% 8%,var(--leaf-pale) 0%,transparent 55%),
+      radial-gradient(600px 500px at 0% 100%,var(--wood-light) 0%,transparent 50%),
+      var(--cream);
+    opacity:0;pointer-events:none;transition:opacity .4s var(--ease);
+    overflow:hidden;
+  }
+  /* feuille décorative de l'écran menu */
+  .nav-links::after{
+    content:"";position:absolute;bottom:-60px;right:-60px;width:270px;height:295px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 220' fill='none'%3E%3Cpath d='M100 210C40 190 12 140 16 88C20 44 55 12 100 10C145 12 180 44 184 88C188 140 160 190 100 210Z' stroke='%23679552' stroke-width='3'/%3E%3Cpath d='M100 196V28M100 70C74 62 56 44 50 20M100 110C70 102 50 80 44 52M100 150C76 144 58 126 52 102M100 70C126 62 144 44 150 20M100 110C130 102 150 80 156 52M100 150C124 144 142 126 148 102' stroke='%23679552' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
+    opacity:.15;pointer-events:none;transform:rotate(-18deg);
+  }
+  .nav-links.open{opacity:1;pointer-events:auto}
+  .nav-links li{opacity:0;translate:0 22px;transition:opacity .5s var(--ease),translate .5s var(--ease)}
+  .nav-links.open li{opacity:1;translate:0 0}
+  .nav-links.open li:nth-child(1){transition-delay:.08s}
+  .nav-links.open li:nth-child(2){transition-delay:.14s}
+  .nav-links.open li:nth-child(3){transition-delay:.2s}
+  .nav-links.open li:nth-child(4){transition-delay:.26s}
+  .nav-links.open li:nth-child(5){transition-delay:.32s}
+  .nav-links.open li:nth-child(6){transition-delay:.4s}
+  .nav-links.open li:nth-child(7){transition-delay:.48s}
+  .nav-links a{font-size:1.65rem;font-family:var(--font-display);font-weight:450;color:var(--forest);padding:10px 26px}
+  .m-only{display:block;margin-top:20px}
+  .m-only a{
+    font-family:var(--font-body);font-size:1.02rem;font-weight:800;
+    background:var(--forest);color:var(--cream);border-radius:var(--r-leaf-sm);
+    padding:16px 30px;box-shadow:0 8px 22px rgba(30,59,42,.28);
+  }
+  .m-only a:hover{background:var(--forest-deep);color:var(--cream)}
+  .nav-links li:first-child{margin-top:auto}
+  .m-foot{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:auto;padding-top:20px;text-align:center}
+  .m-foot .script{font-size:1.35rem;transform:rotate(-1.5deg)}
+  .m-foot small{font-size:.82rem;color:var(--ink-soft);font-weight:700}
+  .burger{display:flex}
+  .nav-cta{display:none}
+}
+@media(max-width:1000px){
+  .hero-grid{grid-template-columns:1fr;gap:70px}
+  .hero-visual{order:-1;margin-top:-10px}
+  .plate{width:min(300px,70%)}
+  .stamp{width:120px;height:120px}
+  .philo-grid,.saison-grid,.infos-grid{grid-template-columns:1fr}
+  .menu-panel{grid-template-columns:1fr}
+  .tickets{grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto}
+  .avis-grid{grid-template-columns:1fr;max-width:560px;margin:0 auto}
+  .avis-card:nth-child(2){transform:rotate(.8deg)}
+  header{min-height:auto;padding-top:130px}
+  .scroll-hint{display:none}
+  .watermark{font-size:clamp(4rem,14vw,8rem)}
+}
+@media(max-width:700px){
+  nav{padding:13px 0}
+  nav.scrolled{padding:9px 0}
+  .logo{gap:9px}
+  .logo svg{width:31px;height:31px}
+  .logo-txt{font-size:1.08rem}
+  .logo-txt small{font-size:.82rem}
+  .burger{width:44px;height:44px}
+  .watermark{display:none}
+  .dish{gap:10px}
+  .dish .dots{display:none}
+  .dish .price{margin-left:auto}
+  .philo-sign svg{display:none}
+  .philo-sign .script{font-size:1.4rem}
+  .plate{width:min(270px,74%)}
+  .palm-tl{width:84px;top:-20px;left:-12px}
+  .palm-br{width:96px;bottom:-26px;right:-12px}
+}
+@media(max-width:560px){
+  .values{grid-template-columns:1fr}
+  .veg-grid{grid-template-columns:repeat(3,1fr)}
+  .hero-chip{font-size:.76rem;padding:8px 13px}
+  .chip-1{left:0}.chip-2{right:0}
+  .stamp{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  #loader{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ PRELOADER ═══════════ -->
+<div id="loader" aria-hidden="true">
+  <svg viewBox="0 0 60 60" fill="none">
+    <path class="draw" d="M30 52C30 52 10 40 10 22C10 12 19 6 30 6C41 6 50 12 50 22C50 40 30 52 30 52Z" stroke="#679552" stroke-width="2.4" stroke-linecap="round"/>
+    <path class="draw d2" d="M30 46V16M30 27C24 24 20 19 19 13M30 36C23 33 18 27 17 20M30 27C36 24 40 19 41 13M30 36C37 33 42 27 43 20" stroke="#A8C48C" stroke-width="2.2" stroke-linecap="round"/>
+  </svg>
+  <p>un instant, ça pousse…</p>
+</div>
+
+<!-- ═══════════ LIANE DE SCROLL ═══════════ -->
+<svg id="vine" viewBox="0 0 44 800" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+  <path class="stem" pathLength="1" d="M22 0 C 34 60 10 120 22 180 C 34 240 10 300 22 360 C 34 420 10 480 22 540 C 34 600 10 660 22 720 C 28 760 20 780 22 800"/>
+  <g class="vleaf" data-t=".08"><path d="M22 90 C 12 84 8 74 9 66 C 18 69 23 77 23 87 Z"/></g>
+  <g class="vleaf" data-t=".2"><path d="M23 190 C 33 184 37 174 36 166 C 27 169 22 177 22 187 Z"/></g>
+  <g class="vleaf" data-t=".33"><path d="M22 290 C 12 284 8 274 9 266 C 18 269 23 277 23 287 Z"/></g>
+  <g class="vleaf" data-t=".46"><path d="M23 390 C 33 384 37 374 36 366 C 27 369 22 377 22 387 Z"/></g>
+  <g class="vleaf" data-t=".59"><path d="M22 490 C 12 484 8 474 9 466 C 18 469 23 477 23 487 Z"/></g>
+  <g class="vleaf" data-t=".72"><path d="M23 590 C 33 584 37 574 36 566 C 27 569 22 577 22 587 Z"/></g>
+  <g class="vleaf" data-t=".85"><path d="M22 690 C 12 684 8 674 9 666 C 18 669 23 677 23 687 Z"/></g>
+</svg>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav id="nav">
+  <div class="wrap nav-inner">
+    <a href="#" class="logo" aria-label="Happy Green Food — accueil">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M20 36C20 36 6 28 6 16C6 9 12 4 20 4C28 4 34 9 34 16C34 28 20 36 20 36Z" fill="#679552"/>
+        <path d="M20 33V12M20 18C16 16 13.5 13 13 9.5M20 25C15 23 11.5 19.5 11 15M20 18C24 16 26.5 13 27 9.5M20 25C25 23 28.5 19.5 29 15" stroke="#FAF6EC" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="logo-txt">Happy <em>Green</em> Food<small>cantine végétale · Saint-Raphaël</small></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#philosophie">La philosophie</a></li>
+      <li><a href="#carte">La carte</a></li>
+      <li><a href="#saison">De saison</a></li>
+      <li><a href="#avis">Ils en parlent</a></li>
+      <li><a href="#infos">Infos & horaires</a></li>
+      <li class="m-only"><a href="tel:+33617414686">Réserver — 06 17 41 46 86</a></li>
+      <li class="m-foot"><span class="script">today is a good day to be happy !</span><small>37 av. de Valescure · Saint-Raphaël</small></li>
+    </ul>
+    <a href="tel:+33617414686" class="btn nav-cta">Réserver une table</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<header>
+  <span class="watermark hero-wm" aria-hidden="true">végétal</span>
+
+  <div class="monstera mo-1" aria-hidden="true">
+    <svg viewBox="0 0 200 220" fill="none">
+      <path d="M100 210 C 40 190 12 140 16 88 C 20 44 55 12 100 10 C 145 12 180 44 184 88 C 188 140 160 190 100 210Z" fill="#A8C48C" opacity=".28"/>
+      <path d="M100 196 V 28 M100 60 C 76 54 58 38 52 16 M100 96 C 70 88 50 68 42 40 M100 132 C 74 126 54 108 46 84 M100 166 C 80 160 64 146 58 126 M100 60 C 124 54 142 38 148 16 M100 96 C 130 88 150 68 158 40 M100 132 C 126 126 146 108 154 84 M100 166 C 120 160 136 146 142 126" stroke="#679552" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+      <ellipse cx="66" cy="72" rx="9" ry="15" transform="rotate(30 66 72)" fill="#FAF6EC" opacity=".9"/>
+      <ellipse cx="138" cy="104" rx="8" ry="13" transform="rotate(-28 138 104)" fill="#FAF6EC" opacity=".9"/>
+    </svg>
+  </div>
+  <div class="monstera mo-2" aria-hidden="true">
+    <svg viewBox="0 0 200 220" fill="none">
+      <path d="M100 210 C 40 190 12 140 16 88 C 20 44 55 12 100 10 C 145 12 180 44 184 88 C 188 140 160 190 100 210Z" fill="#C39A66" opacity=".2"/>
+      <path d="M100 196 V 28 M100 70 C 74 62 56 44 50 20 M100 110 C 70 102 50 80 44 52 M100 150 C 76 144 58 126 52 102 M100 70 C 126 62 144 44 150 20 M100 110 C 130 102 150 80 156 52 M100 150 C 124 144 142 126 148 102" stroke="#C39A66" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+    </svg>
+  </div>
+
+  <div class="wrap hero-grid">
+    <div>
+      <span class="hero-eyebrow reveal in"><span class="dot"></span> N°1 des restaurants végétariens à Saint-Raphaël</span>
+      <h1 class="reveal in" data-d="1">Cuisine <span class="it">végétale</span>,<br>
+        <span class="squiggle">crue & bio
+          <svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 Q 40 4 76 13 T 148 13 T 220 13 T 296 12"/></svg>
+        </span>
+      </h1>
+      <span class="hero-note reveal in" data-d="2">
+        <span class="script">faite maison par Corinne,<br>avec amour & de saison</span>
+        <svg viewBox="0 0 52 44" aria-hidden="true"><path d="M4 6 C 22 10 38 20 44 38 M44 38 L 36 32 M44 38 L 46 28"/></svg>
+      </span>
+      <p class="hero-p reveal in" data-d="2">
+        Une cantine végétale, salon de thé et bar à jus au cœur de Saint-Raphaël.
+        Des assiettes <strong>100% végétales et sans gluten</strong>, composées à la minute
+        avec des légumes bio, frais et locaux. Cru ou cuit — toujours vivant.
+      </p>
+      <div class="hero-actions reveal in" data-d="3">
+        <a href="#carte" class="btn">Découvrir la carte</a>
+        <a href="tel:+33617414686" class="btn ghost">06 17 41 46 86</a>
+      </div>
+      <div class="hero-rating reveal in" data-d="4">
+        <div class="stars" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>
+        </div>
+        <div><strong>4,9/5</strong><br><small>+260 avis — Google, Tripadvisor & Facebook</small></div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal in" data-d="2">
+      <div class="plate">
+        <div class="plate-inner">
+          <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" fill="#FAF6EC" opacity=".35"/>
+            <path d="M60 104C60 104 18 78 18 42C18 21 36 10 60 10C84 10 102 21 102 42C102 78 60 104 60 104Z" fill="#1E3B2A"/>
+            <path d="M60 94V26M60 42C48 37 40 28 38 17M60 60C45 55 36 45 33 31M60 76C47 72 39 63 36 51M60 42C72 37 80 28 82 17M60 60C75 55 84 45 87 31M60 76C73 72 81 63 84 51" stroke="#A8C48C" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <!-- badge circulaire rotatif -->
+        <svg class="stamp" viewBox="0 0 150 150" aria-hidden="true">
+          <circle cx="75" cy="75" r="73" fill="#1E3B2A"/>
+          <circle cx="75" cy="75" r="60" fill="none" stroke="#A8C48C" stroke-width="1" stroke-dasharray="3 5" opacity=".6"/>
+          <defs><path id="circ" d="M75 75 m -48 0 a 48 48 0 1 1 96 0 a 48 48 0 1 1 -96 0"/></defs>
+          <text><textPath href="#circ">BIO · LOCAL · FAIT MAISON · DE SAISON ·&#160;</textPath></text>
+          <path d="M75 96 C 75 96 60 87 60 74 C 60 66 66 61 75 61 C 84 61 90 66 90 74 C 90 87 75 96 75 96Z" fill="#A8C48C"/>
+          <path d="M75 92 V 68 M75 76 C 70 74 67 70 66 66 M75 82 C 69 80 65 76 64 71 M75 76 C 80 74 83 70 84 66 M75 82 C 81 80 85 76 86 71" stroke="#1E3B2A" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="hero-chip chip-1"><span class="em">🌾</span> sans gluten & sans lactose</div>
+      <div class="hero-chip chip-2"><span class="em">🥬</span> légumes du marché</div>
+    </div>
+  </div>
+  <div class="scroll-hint">Descendre</div>
+</header>
+
+<!-- ═══════════ DOUBLE MARQUEE ═══════════ -->
+<div class="marquees" aria-hidden="true">
+  <div class="marquee m1"><div class="marquee-track">
+    <span>100% végétal</span><span>bio & local</span><span>sans gluten</span><span>fait maison</span><span>cru & cuit</span><span>jus à la minute</span><span>de saison</span><span>salon de thé</span>
+    <span>100% végétal</span><span>bio & local</span><span>sans gluten</span><span>fait maison</span><span>cru & cuit</span><span>jus à la minute</span><span>de saison</span><span>salon de thé</span>
+  </div></div>
+  <div class="marquee m2"><div class="marquee-track">
+    <span>on est ce que l'on mange</span><span>today is a good day to be happy</span><span>pas de nature, pas de futur</span><span>manger vivant</span>
+    <span>on est ce que l'on mange</span><span>today is a good day to be happy</span><span>pas de nature, pas de futur</span><span>manger vivant</span>
+  </div></div>
+</div>
+
+<!-- ═══════════ PHILOSOPHIE ═══════════ -->
+<section class="philo" id="philosophie">
+  <span class="watermark" aria-hidden="true">vivant</span>
+  <div class="wrap philo-grid">
+    <div class="philo-txt">
+      <span class="sec-tag reveal">
+        <svg class="leaf-ico" viewBox="0 0 20 20" fill="none"><path d="M10 18C10 18 3 14 3 8C3 4.5 6 2 10 2C14 2 17 4.5 17 8C17 14 10 18 10 18Z" fill="#679552"/></svg>
+        La philosophie
+      </span>
+      <h2 class="reveal">Un petit coin de <span class="it">nature</span> pour bien manger</h2>
+      <p class="dropcap reveal" data-d="1">
+        Chez Happy Green Food, on croit qu'<strong>on est ce que l'on mange</strong>.
+        Chaque assiette est composée à la minute, à partir de légumes bio,
+        frais et locaux, choisis au marché du jour.
+      </p>
+      <p class="reveal" data-d="1">
+        <strong>Corinne</strong>, cuisinière passionnée d'alimentation vivante, assemble le cru
+        et le cuit avec délicatesse : houmous onctueux, raw pizza, curry de légumes,
+        cheesecakes 100% végétaux… Une cuisine qui nourrit, fait du bien
+        au corps et à l'esprit — et qui se partage avec le sourire, dans un décor
+        de bois clair et de plantes suspendues.
+      </p>
+      <span class="philo-sign reveal" data-d="2">
+        <span class="script">« Today is a good day to be happy »</span>
+        <svg viewBox="0 0 52 44" aria-hidden="true"><path d="M4 6 C 22 10 38 20 44 38 M44 38 L 36 32 M44 38 L 46 28"/></svg>
+      </span>
+    </div>
+    <div class="wood-card reveal" data-d="2">
+      <span class="tape" aria-hidden="true"></span>
+      <div class="values">
+        <div class="value">
+          <svg class="ico" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" fill="#DDE7CB"/><path d="M20 30C20 30 11 25 11 17.5C11 13 15 10 20 10C25 10 29 13 29 17.5C29 25 20 30 20 30Z" fill="#679552"/><path d="M20 27V14" stroke="#FAF6EC" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <h3>Bio & local</h3><p>Des produits frais choisis chaque matin, au rythme du marché et des saisons.</p>
+        </div>
+        <div class="value">
+          <svg class="ico" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" fill="#F4DFD4"/><path d="M13 27C13 20 16 13 27 12C27 21 23 27 15 27" fill="#C96F4A"/><path d="M13 27C15 21 18 16 24 14" stroke="#FAF6EC" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <h3>Cru & cuit</h3><p>Alimentation vivante, raw food et petits plats mijotés : le meilleur des deux mondes.</p>
+        </div>
+        <div class="value">
+          <svg class="ico" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" fill="#EBDDC1"/><path d="M20 9V31M20 13L14 9M20 13L26 9M20 19L13 14M20 19L27 14M20 25L13 20M20 25L27 20" stroke="#8B6539" stroke-width="1.8" stroke-linecap="round"/><path d="M8 26L32 14" stroke="#C96F4A" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <h3>Sans gluten</h3><p>Toute la carte est naturellement sans gluten et sans lactose. Gourmande, toujours.</p>
+        </div>
+        <div class="value">
+          <svg class="ico" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" fill="#DDE7CB"/><path d="M20 29C17 26 12 22.5 12 18C12 15 14 13 17 13C18.5 13 19.5 13.8 20 14.5C20.5 13.8 21.5 13 23 13C26 13 28 15 28 18C28 22.5 23 26 20 29Z" fill="#C96F4A"/></svg>
+          <h3>Fait maison</h3><p>Tout est préparé sur place, devant vous, avec passion et bienveillance.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- vague crème → papier -->
+<svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" style="background:var(--cream)" aria-hidden="true">
+  <path d="M0 50 C 240 90 480 10 720 40 C 960 70 1200 20 1440 55 L 1440 90 L 0 90 Z" fill="#F1E9D5"/>
+</svg>
+
+<!-- ═══════════ LA CARTE — ardoise ═══════════ -->
+<section class="menu-sec" id="carte">
+  <span class="watermark" aria-hidden="true">de saison</span>
+  <div class="wrap">
+    <div class="menu-head">
+      <div>
+        <span class="sec-tag reveal">
+          <svg class="leaf-ico" viewBox="0 0 20 20" fill="none"><path d="M10 18C10 18 3 14 3 8C3 4.5 6 2 10 2C14 2 17 4.5 17 8C17 14 10 18 10 18Z" fill="#679552"/></svg>
+          La carte
+        </span>
+        <h2 class="reveal">Osez le <span class="it">végétal</span></h2>
+        <p class="sec-lead reveal" data-d="1">Bio, 100% fait maison, sans gluten. La carte évolue au fil des saisons et du marché du jour.</p>
+      </div>
+      <span class="menu-note reveal" data-d="2">tout est végétal,<br>même les desserts !</span>
+    </div>
+
+    <div class="board reveal">
+      <div class="palm palm-tl" aria-hidden="true">
+        <svg viewBox="0 0 160 160" fill="none">
+          <path d="M20 140 C 30 90 60 40 130 20 M20 140 C 40 100 80 60 140 48 M20 140 C 50 115 95 85 148 82" stroke="#A8C48C" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+          <path d="M52 96 C 46 84 46 72 52 62 M78 74 C 74 62 76 50 84 42 M104 58 C 102 46 106 36 114 30 M68 116 C 60 106 56 94 58 84 M96 96 C 90 86 88 74 92 64" stroke="#A8C48C" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+        </svg>
+      </div>
+      <div class="palm palm-br" aria-hidden="true">
+        <svg viewBox="0 0 160 160" fill="none">
+          <path d="M20 140 C 30 90 60 40 130 20 M20 140 C 40 100 80 60 140 48 M20 140 C 50 115 95 85 148 82" stroke="#A8C48C" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+          <path d="M52 96 C 46 84 46 72 52 62 M78 74 C 74 62 76 50 84 42 M104 58 C 102 46 106 36 114 30 M68 116 C 60 106 56 94 58 84 M96 96 C 90 86 88 74 92 64" stroke="#A8C48C" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+        </svg>
+      </div>
+
+      <div class="board-head">
+        <span class="script">Le menu du moment</span>
+        <p>· selon le marché du jour ·</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Catégories de la carte">
+        <button class="tab active" role="tab" aria-selected="true" data-panel="plats">Les plats</button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="raw">Alimentation vivante</button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="douceurs">Les gourmandises</button>
+      </div>
+
+      <!-- PLATS -->
+      <div class="menu-panel active" id="panel-plats" role="tabpanel">
+        <div class="dish"><svg class="leaf-bullet" viewBox="0 0 14 14" fill="#A8C48C"><path d="M7 13C7 13 1.5 9.5 1.5 5.5C1.5 2.8 4 1 7 1C10 1 12.5 2.8 12.5 5.5C12.5 9.5 7 13 7 13Z"/></svg><div class="dish-info"><h3>Happy Bowl chou-fleur</h3><p>Chou-fleur & pois chiche sauce curry, tahini, yaourt végétal & crudités</p></div><span class="dots"></span><span class="price">16,50 €</span></div>
+        <div class="dish"><svg class="leaf-bullet" viewBox="0 0 14 14" fill="#A8C48C"><path d="M7 13C7 13 1.5 9.5 1.5 5.5C1.5 2.8 4 1 7 1C10 1 12.5 2.8 12.5 5.5C12.5 9.5 7 13 7 13Z"/></svg><div class="dish-info"><h3>Green Burger</h3><p>Steak de pois chiche, sauce verte, légumes rôtis & verdure</p></div><span class="dots"></span><span class="price">16,50 €</span></div>
+        <div class="dish"><svg class="leaf-bullet" viewBox="0 0 14 14" fill="#A8C48C"><path d="M7 13C7 13 1.5 9.5 1.5 5.5C1.5 2.8 4 1 7 1C10 1 12.5 2.8 12.5 5.5C12.5 9.5 7 13 7 13Z"/></svg><div class="dish-info"><h3>Toffu sauté sauce cacahuète</h3><p>Coleslaw de chou rouge & carotte, coriandre, graines germées</p></div><span class="dots"></span><span class="price">16,50 €</span></div>
+        <div class="dish"><svg class="leaf-bullet" viewBox="0 0 14 14" fill="#A8C48C"><path d="M7 13C7 13 1.5 9.5 1.5 5.5C1.5 2.8 4 1 7 1C10 1 12.5 2.8 12.5 5.5C12.5 9.5 7 13 7 13Z"/></svg><div class="dish-info"><h3>Curry de lentilles</h3><p>Poivron, épinards, lait de coco, riz thaï & topping croquant</p></div><span class="dots"></span><span class="price">16,50 €</span></div>
+        <div class="dish"><svg class="leaf-bullet" viewBox="0 0 14 14" fill="#A8C48C"><path d="M7 13C7 13 1.5 9.5 1.5 5.5C1.5 2.8 4 1 7 1C10 1 12.5 2.8 12.5 5.5C12.5 9.5 7 13 7 13Z"/></svg><div class="dish-info"><h3>Chou-fleur rôti houmous</h3><p>Pois chiche & topping de crudités de saison</p></div><span class="dots"></span><span class="price">16,50 €</span></div>
+        <div class="dish"><svg class="leaf-bullet" viewBox="0 0 14 14" fill="#A8C48C"><path d="M7 13C7 13 1.5 9.5 1.5 5.5C1.5 2.8 4 1 7 1C10 1 12.5 2.8 12.5 5.5C12.5 9.5 7 13 7 13Z"/></svg><div class="dish-info"><h3>Croquettes de pleurotes</h3><p>Spaghetti à l'ail, légumes sautés & salade</p></div><span class="dots"></span><span class="price">17,50 €</span></div>
+        <div class="dish"><svg class="leaf-bullet" viewBox="0 0 14 14" fill="#A8C48C"><path d="M7 13C7 13 1.5 9.5 1.5 5.5C1.5 2.8 4 1 7 1C10 1 12.5 2.8 12.5 5.5C12.5 9.5 7 13 7 13Z"/></svg><div class="dish-info"><h3>Burger falafel houmous</h3><p>Potatoes, cornichon & crudités, sauce sésame</p></div><span class="dots"></span><span class="price">16,50 €</span></div>
+        <div class="dish"><svg class="leaf-bullet" viewBox="0 0 14 14" fill="#A8C48C"><path d="M7 13C7 13 1.5 9.5 1.5 5.5C1.5 2.8 4 1 7 1C10 1 12.5 2.8 12.5 5.5C12.5 9.5 7 13 7 13Z"/></svg><div class="dish-info"><h3>L'assiette mixte</h3><p>Boulettes de toffu au curry, tagliatelles de patate douce, riz thaï</p></div><span class="dots"></span><span class="price">16,50 €</span></div>
+      </div>
+
+      <!-- RAW -->
+      <div class="menu-panel" id="panel-raw" role="tabpanel">
+        <div class="dish"><svg class="leaf-bullet" viewBox="0 0 14 14" fill="#A8C48C"><path d="M7 13C7 13 1.5 9.5 1.5 5.5C1.5 2.8 4 1 7 1C10 1 12.5 2.8 12.5 5.5C12.5 9.5 7 13 7 13Z"/></svg><div class="dish-info"><h3>L'assiette découverte <span class="badge">100% cru</span></h3><p>Boulettes aux herbes & sarrasin, trio de légumes marinés, tartare de betterave grenade aux herbes</p></div><span class="dots"></span><span class="price">16,50 €</span></div>
+        <div class="dish"><svg class="leaf-bullet" viewBox="0 0 14 14" fill="#A8C48C"><path d="M7 13C7 13 1.5 9.5 1.5 5.5C1.5 2.8 4 1 7 1C10 1 12.5 2.8 12.5 5.5C12.5 9.5 7 13 7 13Z"/></svg><div class="dish-info"><h3>Raw pizza de saison <span class="badge">100% cru</span></h3><p>Croûte céleri-lin, sauce avocat chou kale persil, légumes & champignons déshydratés, fauxmage</p></div><span class="dots"></span><span class="price">16,50 €</span></div>
+        <div class="dish"><svg class="leaf-bullet" viewBox="0 0 14 14" fill="#A8C48C"><path d="M7 13C7 13 1.5 9.5 1.5 5.5C1.5 2.8 4 1 7 1C10 1 12.5 2.8 12.5 5.5C12.5 9.5 7 13 7 13Z"/></svg><div class="dish-info"><h3>Salade fraîcheur & vitaminée</h3><p>Crudités croquantes du marché, graines germées & vinaigrette maison</p></div><span class="dots"></span><span class="price">14,50 €</span></div>
+        <div class="dish"><svg class="leaf-bullet" viewBox="0 0 14 14" fill="#A8C48C"><path d="M7 13C7 13 1.5 9.5 1.5 5.5C1.5 2.8 4 1 7 1C10 1 12.5 2.8 12.5 5.5C12.5 9.5 7 13 7 13Z"/></svg><div class="dish-info"><h3>Jus & smoothies à la minute</h3><p>Fruits et légumes frais pressés devant vous, selon l'humeur du jour</p></div><span class="dots"></span><span class="price">dès 5,50 €</span></div>
+      </div>
+
+      <!-- DOUCEURS -->
+      <div class="menu-panel" id="panel-douceurs" role="tabpanel">
+        <div class="dish"><svg class="leaf-bullet" viewBox="0 0 14 14" fill="#A8C48C"><path d="M7 13C7 13 1.5 9.5 1.5 5.5C1.5 2.8 4 1 7 1C10 1 12.5 2.8 12.5 5.5C12.5 9.5 7 13 7 13Z"/></svg><div class="dish-info"><h3>Rawcake noisettes cacao cru <span class="badge">cru</span></h3></div><span class="dots"></span><span class="price">6,50 €</span></div>
+        <div class="dish"><svg class="leaf-bullet" viewBox="0 0 14 14" fill="#A8C48C"><path d="M7 13C7 13 1.5 9.5 1.5 5.5C1.5 2.8 4 1 7 1C10 1 12.5 2.8 12.5 5.5C12.5 9.5 7 13 7 13Z"/></svg><div class="dish-info"><h3>Cheesecake lemon curl</h3><p>100% végétal, mousse citron sur pâte crue dattes & oléagineux</p></div><span class="dots"></span><span class="price">6,50 €</span></div>
+        <div class="dish"><svg class="leaf-bullet" viewBox="0 0 14 14" fill="#A8C48C"><path d="M7 13C7 13 1.5 9.5 1.5 5.5C1.5 2.8 4 1 7 1C10 1 12.5 2.8 12.5 5.5C12.5 9.5 7 13 7 13Z"/></svg><div class="dish-info"><h3>Panacotta ube</h3><p>Coco & patate douce violette</p></div><span class="dots"></span><span class="price">6,50 €</span></div>
+        <div class="dish"><svg class="leaf-bullet" viewBox="0 0 14 14" fill="#A8C48C"><path d="M7 13C7 13 1.5 9.5 1.5 5.5C1.5 2.8 4 1 7 1C10 1 12.5 2.8 12.5 5.5C12.5 9.5 7 13 7 13Z"/></svg><div class="dish-info"><h3>Brownie raw caramel cru pécan <span class="badge">cru</span></h3></div><span class="dots"></span><span class="price">6,50 €</span></div>
+        <div class="dish"><svg class="leaf-bullet" viewBox="0 0 14 14" fill="#A8C48C"><path d="M7 13C7 13 1.5 9.5 1.5 5.5C1.5 2.8 4 1 7 1C10 1 12.5 2.8 12.5 5.5C12.5 9.5 7 13 7 13Z"/></svg><div class="dish-info"><h3>Crème café chocolat chia</h3></div><span class="dots"></span><span class="price">6,50 €</span></div>
+        <div class="dish"><svg class="leaf-bullet" viewBox="0 0 14 14" fill="#A8C48C"><path d="M7 13C7 13 1.5 9.5 1.5 5.5C1.5 2.8 4 1 7 1C10 1 12.5 2.8 12.5 5.5C12.5 9.5 7 13 7 13Z"/></svg><div class="dish-info"><h3>Trio gourmand du jour</h3><p>Cheesecake, crème du jour & tarte crue — pour les indécis</p></div><span class="dots"></span><span class="price">8,50 €</span></div>
+      </div>
+
+      <p class="menu-footnote">* La carte peut varier selon le marché du jour — c'est ça, la cuisine de saison. Plats à emporter disponibles.</p>
+    </div>
+    <div class="shelf" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- vague papier → crème -->
+<svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" style="background:var(--paper)" aria-hidden="true">
+  <path d="M0 55 C 240 15 480 80 720 45 C 960 15 1200 70 1440 40 L 1440 90 L 0 90 Z" fill="#FAF6EC"/>
+</svg>
+
+<!-- ═══════════ SAISON ═══════════ -->
+<section class="saison" id="saison">
+  <span class="watermark" aria-hidden="true">juillet</span>
+  <div class="wrap saison-grid">
+    <div>
+      <span class="sec-tag reveal">
+        <svg class="leaf-ico" viewBox="0 0 20 20" fill="none"><path d="M10 18C10 18 3 14 3 8C3 4.5 6 2 10 2C14 2 17 4.5 17 8C17 14 10 18 10 18Z" fill="#679552"/></svg>
+        Le potager du moment
+      </span>
+      <h2 class="reveal">On mange quoi <span class="it">en juillet</span> ?</h2>
+      <p class="sec-lead reveal" data-d="1">
+        Chaque mois, la nature décide de la carte. Manger de saison, c'est plus de goût,
+        plus de vitamines — et un vrai coup de pouce à l'agriculture paysanne locale.
+      </p>
+      <a class="saison-insta reveal" data-d="2" href="https://www.instagram.com/happy.green.food" target="_blank" rel="noopener">
+        Le calendrier des légumes, chaque mois sur Instagram
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+    <div class="veg-poster reveal" data-d="2">
+      <span class="tape" aria-hidden="true"></span>
+      <div class="veg-poster-head">
+        <h3>Juillet</h3>
+        <span class="script">fraîcheur maximale ☀️</span>
+      </div>
+      <div class="veg-grid">
+        <span class="veg g"><span class="em">🍅</span>Tomate</span>
+        <span class="veg g"><span class="em">🥒</span>Courgette</span>
+        <span class="veg t"><span class="em">🍆</span>Aubergine</span>
+        <span class="veg g"><span class="em">🫑</span>Poivron</span>
+        <span class="veg g"><span class="em">🥬</span>Blette</span>
+        <span class="veg g"><span class="em">🥒</span>Concombre</span>
+        <span class="veg g"><span class="em">🌿</span>Fenouil</span>
+        <span class="veg g"><span class="em">🫛</span>Haricot vert</span>
+        <span class="veg t"><span class="em">🍑</span>Pêche</span>
+        <span class="veg w"><span class="em">🍈</span>Melon</span>
+        <span class="veg t"><span class="em">🍒</span>Cerise</span>
+        <span class="veg w"><span class="em">🫐</span>Myrtille</span>
+        <span class="veg t"><span class="em">🍓</span>Framboise</span>
+        <span class="veg w"><span class="em">🌰</span>Figue</span>
+        <span class="veg g"><span class="em">🌱</span>Basilic</span>
+        <span class="veg w"><span class="em">🧄</span>Ail frais</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- vague crème → papier -->
+<svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" style="background:var(--cream)" aria-hidden="true">
+  <path d="M0 45 C 240 85 480 20 720 50 C 960 75 1200 25 1440 50 L 1440 90 L 0 90 Z" fill="#F1E9D5"/>
+</svg>
+
+<!-- ═══════════ AUSSI CHEZ HAPPY ═══════════ -->
+<section class="plus" id="plus">
+  <div class="wrap">
+    <span class="sec-tag reveal">
+      <svg class="leaf-ico" viewBox="0 0 20 20" fill="none"><path d="M10 18C10 18 3 14 3 8C3 4.5 6 2 10 2C14 2 17 4.5 17 8C17 14 10 18 10 18Z" fill="#679552"/></svg>
+      Aussi chez Happy
+    </span>
+    <h2 class="reveal">Bien plus qu'un <span class="it">déjeuner</span></h2>
+    <div class="tickets">
+      <div class="ticket reveal" data-d="1">
+        <div class="t-ico">
+          <svg viewBox="0 0 28 28" fill="none"><path d="M4 20C4 13 8 7 14 6C20 7 24 13 24 20" stroke="#1E3B2A" stroke-width="2" stroke-linecap="round"/><circle cx="14" cy="19" r="4.5" fill="#679552"/><path d="M9 24H19" stroke="#1E3B2A" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Brunch végétal & bio</h3>
+        <p>Chia pudding, avocado toast, jus verts, petites boulettes… le week-end commence bien, en terrasse ou au salon de thé.</p>
+        <p class="t-note">le samedi matin, dès 9h30</p>
+      </div>
+      <div class="ticket reveal" data-d="2">
+        <div class="t-ico">
+          <svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="11" stroke="#1E3B2A" stroke-width="2"/><circle cx="10" cy="11" r="2" fill="#C96F4A"/><circle cx="17" cy="10" r="2" fill="#679552"/><circle cx="18" cy="17" r="2" fill="#C39A66"/><circle cx="11" cy="18" r="2" fill="#A8C48C"/></svg>
+        </div>
+        <h3>Plateaux apéro <span class="script">à partager</span></h3>
+        <p>Makis végétaux, boulettes aux herbes, fleurs comestibles : des plateaux colorés qui font toujours leur effet.</p>
+        <p class="t-note">sur commande, à emporter</p>
+      </div>
+      <div class="ticket reveal" data-d="3">
+        <div class="t-ico">
+          <svg viewBox="0 0 28 28" fill="none"><path d="M6 22C6 14 10 8 14 6C18 8 22 14 22 22" stroke="#1E3B2A" stroke-width="2" stroke-linecap="round"/><path d="M14 22V12M14 15C12 14 10.5 12.5 10 10.5M14 15C16 14 17.5 12.5 18 10.5" stroke="#679552" stroke-width="1.8" stroke-linecap="round"/><path d="M4 24H24" stroke="#1E3B2A" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Ateliers & traiteur</h3>
+        <p>Corinne partage ses recettes d'alimentation vivante lors d'ateliers, et régale vos événements en traiteur végétal.</p>
+        <p class="t-note">renseignez-vous au comptoir !</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- vague papier → crème -->
+<svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" style="background:var(--paper)" aria-hidden="true">
+  <path d="M0 50 C 240 15 480 75 720 45 C 960 20 1200 70 1440 45 L 1440 90 L 0 90 Z" fill="#FAF6EC"/>
+</svg>
+
+<!-- ═══════════ AVIS ═══════════ -->
+<section class="avis" id="avis">
+  <span class="watermark" aria-hidden="true">merci</span>
+  <div class="wrap">
+    <div class="avis-head">
+      <div>
+        <span class="sec-tag reveal">
+          <svg class="leaf-ico" viewBox="0 0 20 20" fill="none"><path d="M10 18C10 18 3 14 3 8C3 4.5 6 2 10 2C14 2 17 4.5 17 8C17 14 10 18 10 18Z" fill="#679552"/></svg>
+          Ils en parlent
+        </span>
+        <h2 class="reveal">Le bonheur, <span class="it">ça se goûte</span></h2>
+      </div>
+      <div class="score-pills reveal" data-d="1">
+        <div class="score-pill"><strong>4,9/5</strong><small>Google</small></div>
+        <div class="score-pill"><strong>5/5</strong><small>Tripadvisor</small></div>
+        <div class="score-pill"><strong>5/5</strong><small>Facebook</small></div>
+      </div>
+    </div>
+    <div class="avis-grid">
+      <article class="avis-card reveal">
+        <span class="tape" aria-hidden="true"></span>
+        <span class="avis-stamp" aria-hidden="true">5/5</span>
+        <blockquote>Magnifique petit cocon végétal où l'on mange bien, bon, frais et très goûteux. Parfait pour les sans gluten, avec l'accueil formidable de la patronne-cuisinière, très souriante. Et des prix très corrects !</blockquote>
+        <div class="avis-meta">
+          <div class="avatar" style="background:var(--leaf)">M</div>
+          <div><b>Marie C.</b><small>Tripadvisor — Marseille</small></div>
+        </div>
+      </article>
+      <article class="avis-card reveal" data-d="1">
+        <span class="tape" aria-hidden="true"></span>
+        <span class="avis-stamp" aria-hidden="true">5/5</span>
+        <blockquote>Un vrai régal, du plat au dessert. Même les boissons sont artisanales, pleines de saveur, préparées avec passion et amour — ça se sent. Une très belle découverte, unique à Saint-Raphaël.</blockquote>
+        <div class="avis-meta">
+          <div class="avatar" style="background:var(--wood)">E</div>
+          <div><b>Esthel A.</b><small>Google — 5 étoiles</small></div>
+        </div>
+      </article>
+      <article class="avis-card reveal" data-d="2">
+        <span class="tape" aria-hidden="true"></span>
+        <span class="avis-stamp" aria-hidden="true">5/5</span>
+        <blockquote>Corinne fait sa cuisine fraîche avec bienveillance et passion. De la cuisine qui nous nourrit, qui fait du bien au corps et à l'esprit. Une exception qui devrait être la règle. Merci.</blockquote>
+        <div class="avis-meta">
+          <div class="avatar" style="background:var(--forest)">Y</div>
+          <div><b>Yves T.</b><small>Tripadvisor — Mimet</small></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- vague crème → papier -->
+<svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" style="background:var(--cream)" aria-hidden="true">
+  <path d="M0 40 C 240 80 480 15 720 45 C 960 75 1200 20 1440 55 L 1440 90 L 0 90 Z" fill="#F1E9D5"/>
+</svg>
+
+<!-- ═══════════ INFOS ═══════════ -->
+<section class="infos" id="infos">
+  <div class="wrap">
+    <span class="sec-tag reveal">
+      <svg class="leaf-ico" viewBox="0 0 20 20" fill="none"><path d="M10 18C10 18 3 14 3 8C3 4.5 6 2 10 2C14 2 17 4.5 17 8C17 14 10 18 10 18Z" fill="#679552"/></svg>
+      Infos pratiques
+    </span>
+    <h2 class="reveal">Venez comme <span class="it">vous êtes</span> — repartez heureux</h2>
+    <div class="infos-grid">
+      <div class="hours-card reveal" data-d="1">
+        <h3>Horaires <span class="script">du déjeuner</span></h3>
+        <p class="hours-sub">Sur place ou à emporter — service en continu</p>
+        <ul class="hours-list" id="hoursList">
+          <li data-day="1"><span class="day">Lundi</span><span class="closed">Fermé</span></li>
+          <li data-day="2"><span class="day">Mardi</span><span>09:30 – 14:30</span></li>
+          <li data-day="3"><span class="day">Mercredi</span><span>09:30 – 14:30</span></li>
+          <li data-day="4"><span class="day">Jeudi</span><span>09:30 – 14:30</span></li>
+          <li data-day="5"><span class="day">Vendredi</span><span>09:30 – 14:30</span></li>
+          <li data-day="6"><span class="day">Samedi</span><span>09:30 – 14:30</span></li>
+          <li data-day="0"><span class="day">Dimanche</span><span class="closed">Fermé</span></li>
+        </ul>
+        <p class="hours-note">
+          <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8.5" stroke="#679552" stroke-width="1.6"/><path d="M10 6V10.5L13 12.5" stroke="#679552" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Il y a peu de tables et tout est fait maison à la minute : pensez à réserver ou à commander par téléphone !</span>
+        </p>
+      </div>
+      <div class="infos-right">
+        <div class="info-card reveal" data-d="1">
+          <div class="info-ico">
+            <svg viewBox="0 0 26 26" fill="none"><path d="M13 23C13 23 5 16 5 10C5 5.6 8.6 2.5 13 2.5C17.4 2.5 21 5.6 21 10C21 16 13 23 13 23Z" stroke="#1E3B2A" stroke-width="1.8"/><circle cx="13" cy="10" r="3" fill="#679552"/></svg>
+          </div>
+          <div>
+            <h3>Nous trouver</h3>
+            <p>37 avenue de Valescure<br>83700 Saint-Raphaël</p>
+            <p style="margin-top:8px"><a href="https://www.google.com/maps/search/?api=1&query=Happy+Green+Food+37+Avenue+de+Valescure+83700+Saint-Rapha%C3%ABl" target="_blank" rel="noopener">Voir l'itinéraire →</a></p>
+          </div>
+        </div>
+        <div class="info-card reveal" data-d="2">
+          <div class="info-ico">
+            <svg viewBox="0 0 26 26" fill="none"><path d="M6 4C4.9 4 4 4.9 4 6C4 15 11 22 20 22C21.1 22 22 21.1 22 20V16.9C22 16 21.4 15.3 20.6 15L17.6 14.1C16.9 13.9 16.2 14.1 15.7 14.6L14.6 15.7C12.3 14.5 11.5 13.7 10.3 11.4L11.4 10.3C11.9 9.8 12.1 9.1 11.9 8.4L11 5.4C10.7 4.6 10 4 9.1 4H6Z" stroke="#1E3B2A" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <h3>Réservations & commandes</h3>
+            <p><a href="tel:+33617414686">06 17 41 46 86</a> — appel ou WhatsApp</p>
+            <p style="margin-top:6px">Titres restaurant, CB & paiement sans contact acceptés.</p>
+          </div>
+        </div>
+        <div class="info-card reveal" data-d="3">
+          <div class="info-ico">
+            <svg viewBox="0 0 26 26" fill="none"><path d="M13 22C13 22 4 17 4 9.5C4 5.4 8 3 13 3C18 3 22 5.4 22 9.5C22 17 13 22 13 22Z" fill="#679552"/><path d="M13 19V7M13 11C10.5 10 8.8 8.2 8.3 6M13 15C10 14 7.8 12 7 9M13 11C15.5 10 17.2 8.2 17.7 6M13 15C16 14 18.2 12 19 9" stroke="#FAF6EC" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <h3>Sur place ou à emporter</h3>
+            <p>Terrasse ensoleillée, salon de thé, brunch, plats à emporter, plateaux apéro & traiteur.</p>
+            <div class="tags-row">
+              <span class="tag">Terrasse</span><span class="tag">À emporter</span><span class="tag">Brunch</span><span class="tag">Traiteur</span><span class="tag">Accès PMR</span><span class="tag">Chiens bienvenus</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CTA ═══════════ -->
+<section class="cta-band">
+  <div class="monstera cta-mo-a" aria-hidden="true">
+    <svg viewBox="0 0 200 220" fill="none"><path d="M100 210 C 40 190 12 140 16 88 C 20 44 55 12 100 10 C 145 12 180 44 184 88 C 188 140 160 190 100 210Z" fill="#A8C48C"/><path d="M100 196 V 28 M100 70 C 74 62 56 44 50 20 M100 110 C 70 102 50 80 44 52 M100 150 C 76 144 58 126 52 102 M100 70 C 126 62 144 44 150 20 M100 110 C 130 102 150 80 156 52 M100 150 C 124 144 142 126 148 102" stroke="#132619" stroke-width="3" stroke-linecap="round"/></svg>
+  </div>
+  <div class="monstera cta-mo-b" aria-hidden="true">
+    <svg viewBox="0 0 200 220" fill="none"><path d="M100 210 C 40 190 12 140 16 88 C 20 44 55 12 100 10 C 145 12 180 44 184 88 C 188 140 160 190 100 210Z" fill="#A8C48C"/><path d="M100 196 V 28 M100 70 C 74 62 56 44 50 20 M100 110 C 70 102 50 80 44 52 M100 150 C 76 144 58 126 52 102 M100 70 C 126 62 144 44 150 20 M100 110 C 130 102 150 80 156 52 M100 150 C 124 144 142 126 148 102" stroke="#132619" stroke-width="3" stroke-linecap="round"/></svg>
+  </div>
+  <div class="wrap">
+    <h2 class="reveal">Une table vous attend</h2>
+    <span class="script reveal" data-d="1">today is a good day to be happy !</span>
+    <div class="cta-actions reveal" data-d="2">
+      <a href="tel:+33617414686" class="btn light">Réserver une table</a>
+      <a href="#carte" class="btn ghost" style="color:var(--cream);box-shadow:inset 0 0 0 1.6px rgba(250,246,236,.5)">Revoir la carte</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="foot-wordmark" aria-hidden="true">happy green food</div>
+  <div class="wrap foot-grid">
+    <div class="foot-logo">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M20 36C20 36 6 28 6 16C6 9 12 4 20 4C28 4 34 9 34 16C34 28 20 36 20 36Z" fill="#679552"/>
+        <path d="M20 33V12" stroke="#132619" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>Happy Green Food</span>
+    </div>
+    <p>37 av. de Valescure, 83700 Saint-Raphaël · <a href="tel:+33617414686">06 17 41 46 86</a></p>
+    <a href="https://www.instagram.com/happy.green.food" target="_blank" rel="noopener">Instagram @happy.green.food</a>
+  </div>
+</footer>
+
+<script>
+// ---------- preloader ----------
+addEventListener('load',()=>{
+  setTimeout(()=>document.getElementById('loader').classList.add('done'),900);
+});
+
+// ---------- nav ----------
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>30),{passive:true});
+
+// ---------- burger ----------
+const burger=document.getElementById('burger'),links=document.getElementById('navLinks');
+burger.addEventListener('click',()=>{
+  const open=links.classList.toggle('open');
+  burger.classList.toggle('open',open);
+  burger.setAttribute('aria-expanded',open);
+  document.body.classList.toggle('no-scroll',open);
+});
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  links.classList.remove('open');burger.classList.remove('open');
+  burger.setAttribute('aria-expanded','false');
+  document.body.classList.remove('no-scroll');
+}));
+
+// ---------- liane de scroll ----------
+const vine=document.getElementById('vine');
+if(vine){
+  const stem=vine.querySelector('.stem'),leaves=vine.querySelectorAll('.vleaf');
+  stem.style.strokeDasharray=1;
+  const upd=()=>{
+    const max=document.documentElement.scrollHeight-innerHeight;
+    const p=max>0?Math.min(scrollY/max,1):0;
+    stem.style.strokeDashoffset=1-p;
+    leaves.forEach(l=>l.classList.toggle('on',p>=+l.dataset.t));
+  };
+  addEventListener('scroll',upd,{passive:true});upd();
+}
+
+// ---------- tabs ----------
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('active');t.setAttribute('aria-selected','false')});
+    document.querySelectorAll('.menu-panel').forEach(p=>p.classList.remove('active'));
+    tab.classList.add('active');tab.setAttribute('aria-selected','true');
+    document.getElementById('panel-'+tab.dataset.panel).classList.add('active');
+  });
+});
+
+// ---------- jour actuel ----------
+const today=new Date().getDay();
+document.querySelectorAll('#hoursList li').forEach(li=>{
+  if(+li.dataset.day===today)li.classList.add('today');
+});
+
+// ---------- reveal ----------
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+},{threshold:.13,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));
+
+// ---------- parallaxe douce sur les monstera du hero ----------
+const mo1=document.querySelector('.mo-1'),mo2=document.querySelector('.mo-2');
+if(matchMedia('(pointer:fine)').matches){
+  addEventListener('mousemove',e=>{
+    const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);
+    if(mo1)mo1.style.translate=`${x*-18}px ${y*-12}px`;
+    if(mo2)mo2.style.translate=`${x*12}px ${y*9}px`;
+  },{passive:true});
+}
+</script>
+</body>
+</html>
